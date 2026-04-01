@@ -7,6 +7,7 @@ namespace OmniCargo\NepalCan\Laravel;
 use Illuminate\Support\ServiceProvider;
 use OmniCargo\NepalCan\Client;
 use OmniCargo\NepalCan\Config;
+use OmniCargo\NepalCan\Services\WebhookService;
 
 class NepalCanServiceProvider extends ServiceProvider
 {
@@ -30,6 +31,10 @@ class NepalCanServiceProvider extends ServiceProvider
 
         $this->app->singleton('nepalcan', function ($app): NepalCanManager {
             return new NepalCanManager($app->make(Client::class));
+        });
+
+        $this->app->singleton(WebhookService::class, function ($app): WebhookService {
+            return $app->make(Client::class)->webhooks;
         });
     }
 

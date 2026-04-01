@@ -12,7 +12,7 @@ use OmniCargo\NepalCan\Laravel\Events\OrderArrived;
 use OmniCargo\NepalCan\Laravel\Events\OrderDispatched;
 use OmniCargo\NepalCan\Laravel\Events\PickupCompleted;
 use OmniCargo\NepalCan\Laravel\Events\SentForDelivery;
-use OmniCargo\NepalCan\Resources\Webhook;
+use OmniCargo\NepalCan\Services\WebhookService;
 use OmniCargo\NepalCan\Webhooks\WebhookEvent;
 
 class WebhookController
@@ -25,9 +25,13 @@ class WebhookController
         WebhookEvent::DELIVERY_COMPLETED => DeliveryCompleted::class,
     ];
 
+    public function __construct(private readonly WebhookService $webhookService)
+    {
+    }
+
     public function handle(Request $request): JsonResponse
     {
-        $webhook = Webhook::fromArray($request->all());
+        $webhook = $this->webhookService->parseFromArray($request->all());
 
         event(new NepalCanWebhookReceived($webhook));
 

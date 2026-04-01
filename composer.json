@@ -1,8 +1,28 @@
 {
     "name": "pralhadstha/nepalcan-laravel",
-    "description": "Laravel wrapper for Nepal Can Move courier API SDK",
+    "description": "Laravel integration for Nepal Can Move (NCM) courier API — shipments, tracking, rates, webhooks, COD, and delivery management for Nepal",
     "type": "library",
     "license": "MIT",
+    "keywords": [
+        "laravel",
+        "nepal-can-move",
+        "ncm",
+        "shipping",
+        "courier",
+        "logistics",
+        "nepal",
+        "delivery",
+        "tracking",
+        "cod",
+        "cash-on-delivery",
+        "webhook",
+        "ecommerce",
+        "api-client",
+        "laravel-package",
+        "service-provider",
+        "facade"
+    ],
+    "homepage": "https://github.com/pralhadstha/nepalcan-laravel",
     "authors": [
         {
             "name": "Pralhad Kumar Shrestha",
@@ -10,6 +30,10 @@
             "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/pralhadstha/nepalcan-laravel/issues",
+        "source": "https://github.com/pralhadstha/nepalcan-laravel"
+    },
     "require": {
         "php": "^8.1",
         "pralhadstha/nepal-can-php-sdk": "^1.0",
@@ -33,6 +57,11 @@
         "psr-4": {
             "OmniCargo\\NepalCan\\Laravel\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse",
+        "format": "vendor/bin/php-cs-fixer fix"
     },
     "minimum-stability": "stable",
     "extra": {
